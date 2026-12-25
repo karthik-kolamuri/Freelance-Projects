@@ -66,7 +66,7 @@ export const Footer: React.FC = () => {
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-orange-500 shrink-0" />
-                <span>{STUDIO_CONFIG.displayPhone} (Placeholder)</span>
+                <span>{STUDIO_CONFIG.displayPhone}</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-orange-500 shrink-0" />

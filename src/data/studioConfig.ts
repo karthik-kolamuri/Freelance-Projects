@@ -42,9 +42,8 @@ export const STUDIO_CONFIG = {
   brandName: 'Zest Fitness Studio',
   locationShort: 'HSR Sector 7, Bangalore',
   fullAddress: 'HSR Layout, Sector 7, Bengaluru, Karnataka 560102 (Exact Street Address Placeholder)',
-  // Configurable WhatsApp & Phone placeholders (replace with real 10-digit number with country code, e.g., '919876543210')
-  whatsappNumber: '919800000000',
-  displayPhone: '+91 98XXX XXXXX',
+  whatsappNumber: '919182615101',
+  displayPhone: '+91 91826 15101',
   emailPlaceholder: 'hello@zestfitness-demo.example',
   hoursPlaceholder: 'Mon – Sat: 5:30 AM – 10:30 PM | Sun: 7:00 AM – 2:00 PM (Sample Hours)',
   mapsSearchQuery: 'HSR+Layout+Sector+7+Bengaluru+Karnataka',

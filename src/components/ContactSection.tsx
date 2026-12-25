@@ -227,13 +227,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 </div>
                 <div>
                   <h4 className="text-sm font-bold uppercase tracking-wider text-zinc-300">
-                    Editable Phone / WhatsApp
+                    Phone &amp; WhatsApp
                   </h4>
                   <p className="mt-1 text-base font-semibold text-white">
-                    {STUDIO_CONFIG.displayPhone}{' '}
-                    <span className="text-xs font-normal text-orange-400">
-                      (Sample Placeholder)
-                    </span>
+                    {STUDIO_CONFIG.displayPhone}
                   </p>
                 </div>
               </div>
