@@ -22,60 +22,43 @@ const EMBERS = [
 ];
 
 export const Hero: React.FC<HeroProps> = ({ onBookTrial }) => {
-  const desktopVideoRef = useRef<HTMLVideoElement>(null);
-  const mobileVideoRef = useRef<HTMLVideoElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(true);
 
   const toggleVideo = () => {
-    const videos = [desktopVideoRef.current, mobileVideoRef.current].filter(
-      Boolean
-    ) as HTMLVideoElement[];
-    if (videos.length === 0) return;
-
-    if (isPlaying) {
-      videos.forEach((v) => v.pause());
-      setIsPlaying(false);
-    } else {
-      videos.forEach((v) => v.play());
+    const vid = videoRef.current;
+    if (!vid) return;
+    if (vid.paused) {
+      vid.play();
       setIsPlaying(true);
+    } else {
+      vid.pause();
+      setIsPlaying(false);
     }
   };
 
   return (
     <section
       id="home"
-      className="relative min-h-[100svh] flex items-center pt-28 pb-20 overflow-hidden"
+      className="relative min-h-[100svh] flex items-center pt-28 pb-20 overflow-hidden bg-[#09090b]"
     >
-      {/* Background Video (9:16 portrait video for mobile, 16:9 widescreen for desktop) */}
+      {/* Background Video (Un-zoomed widescreen framing: upper-mid canvas on mobile, full bleed on desktop) */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <video
-          ref={mobileVideoRef}
+          ref={videoRef}
           autoPlay
           loop
           muted
           playsInline
           preload="auto"
           poster="/images/hero-gym.jpg"
-          className="md:hidden absolute inset-0 w-full h-full object-cover object-center"
-        >
-          <source src="/videos/hero-gym-mobile.mp4" type="video/mp4" />
-        </video>
-
-        <video
-          ref={desktopVideoRef}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          poster="/images/hero-gym.jpg"
-          className="hidden md:block absolute inset-0 w-full h-full object-cover object-center scale-[1.02]"
+          className="w-full h-[58svh] sm:h-[68svh] md:h-full object-cover object-center"
         >
           <source src="/videos/hero-gym.mp4" type="video/mp4" />
         </video>
 
-        {/* Mobile-friendly vertical & desktop horizontal readability overlays */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#09090b]/65 via-[#09090b]/30 to-[#09090b]/90 md:bg-gradient-to-r md:from-[#09090b]/85 md:via-[#09090b]/40 md:to-transparent" />
+        {/* Smooth fade into dark obsidian background */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#09090b]/55 via-transparent to-[#09090b] md:bg-gradient-to-r md:from-[#09090b]/85 md:via-[#09090b]/40 md:to-transparent" />
         <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-[#09090b]/90 via-transparent to-[#09090b]/30" />
 
         {/* Dynamic orange ambient glows */}
@@ -165,12 +148,12 @@ export const Hero: React.FC<HeroProps> = ({ onBookTrial }) => {
         </div>
       </div>
 
-      {/* Subtle Ambient Video Play/Pause Control (available on mobile & desktop) */}
+      {/* Subtle Ambient Video Play/Pause Control */}
       <button
         type="button"
         onClick={toggleVideo}
         aria-label={isPlaying ? 'Pause background video' : 'Play background video'}
-        className="inline-flex items-center gap-1.5 absolute bottom-5 left-4 sm:bottom-6 sm:left-6 z-10 px-3 py-1.5 rounded-full bg-zinc-950/75 hover:bg-zinc-900 border border-zinc-800 text-[11px] font-medium text-zinc-300 backdrop-blur-sm transition-colors cursor-pointer"
+        className="inline-flex items-center gap-1.5 absolute bottom-6 left-5 z-10 px-3 py-1.5 rounded-full bg-zinc-950/75 hover:bg-zinc-900 border border-zinc-800 text-[11px] font-medium text-zinc-300 backdrop-blur-sm transition-colors cursor-pointer"
       >
         {isPlaying ? (
           <>

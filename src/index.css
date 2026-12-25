@@ -12,11 +12,13 @@
 }
 
 @layer base {
-  html {
+  html,
+  body {
     scroll-behavior: smooth;
     background-color: #09090b;
     color: #f4f4f5;
     font-family: var(--font-sans);
+    overflow-x: hidden;
   }
 
   /* Custom dark scrollbar */

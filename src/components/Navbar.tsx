@@ -47,7 +47,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onJoinClick }) => {
             : 'bg-gradient-to-b from-[#09090b]/90 to-transparent'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 md:h-20">
             {/* Brand Logo */}
             <a href="#home" className="flex items-center gap-2.5 group">
@@ -88,7 +88,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onJoinClick }) => {
               type="button"
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Toggle navigation menu"
-              className="md:hidden p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-zinc-800/70 transition-colors"
+              className="md:hidden p-2.5 mr-1 rounded-lg text-zinc-200 hover:text-white bg-zinc-900/60 hover:bg-zinc-800/80 border border-zinc-800/80 transition-colors"
             >
               {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
